@@ -1,0 +1,30 @@
+server:
+  port: 8080  # 项目启动后访问的端口，比如浏览器输http://localhost:8080
+
+spring:
+  # 数据库连接配置（必须改你自己的账号密码）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/blog_db?useUnicode=true&characterEncoding=utf8&serverTimezone=GMT%2B8&useSSL=false
+    username: root  # 你的MySQL用户名（默认是root）
+    password: root  # 你的MySQL密码（装MySQL时设的密码，忘了可以重置）
+
+# MyBatis-Plus配置（不用改）
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.blog.entity
+  configuration:
+    map-underscore-to-camel-case: true  # 数据库下划线字段自动转Java驼峰命名（比如create_time→createTime）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 控制台打印SQL，方便调试
+
+# Knife4j接口文档配置（不用改）
+knife4j:
+  enable: true
+  openapi:
+    title: 个人博客系统接口文档
+    description: 博客用户、文章管理接口
+    version: 1.0
+    spring:
+      mvc:
+        pathmatch:
+          matching-strategy: ant_path_matcher  # 适配 Knife4j 3.0.3 的路径规则
